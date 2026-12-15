@@ -1,10 +1,7 @@
 package es.mjsplayground.pmdm.studytask
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +13,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import es.mjsplayground.pmdm.studytask.data.model.sampleTasks
+import es.mjsplayground.pmdm.studytask.ui.navigation.Detail
+import es.mjsplayground.pmdm.studytask.ui.navigation.Home
+import es.mjsplayground.pmdm.studytask.ui.navigation.NewTask
+import es.mjsplayground.pmdm.studytask.ui.screens.DetailScreen
+import es.mjsplayground.pmdm.studytask.ui.screens.HomeScreen
+import es.mjsplayground.pmdm.studytask.ui.screens.NewScreen
 
 
 @Composable
@@ -25,16 +29,19 @@ fun App(){
     Scaffold { padding ->
         NavHost(nav, startDestination = Home, modifier = Modifier.padding(16.dp)){
             composable<Home>{
-                HomeScreen(tasks,
-                    onToggle = {task -> tasks = tasks.map { if (it.id == task.id) it.copy(done = !it.done) else it} },
-                    onDelete = {task -> tasks = tasks.filter { (it.id != task.id) } },
-                    onDetalle = {nav.navigate(Detail(it.id))},
-                    onNuevaTarea = {nav.navigate(NewTask)}
+                HomeScreen(
+                    tasks,
+                    onToggle = { task ->
+                        tasks = tasks.map { if (it.id == task.id) it.copy(done = !it.done) else it }
+                    },
+                    onDelete = { task -> tasks = tasks.filter { (it.id != task.id) } },
+                    onDetalle = { nav.navigate(Detail(it.id)) },
+                    onNuevaTarea = { nav.navigate(NewTask) }
 
                 )
             }
             composable<NewTask> {
-                NewScreen(onBack = {nav.popBackStack()}, { task ->
+                NewScreen(onBack = { nav.popBackStack() }, { task ->
                     tasks = tasks + task
                     nav.popBackStack()
                 })
@@ -42,7 +49,7 @@ fun App(){
 
             composable<Detail> { entry ->
                 val id = entry.toRoute<Detail>().id
-                DetailScreen(tasks.find { it.id == id }, onBack = {nav.popBackStack()})
+                DetailScreen(tasks.find { it.id == id }, onBack = { nav.popBackStack() })
             }
         }
     }

@@ -1,4 +1,4 @@
-package es.mjsplayground.pmdm.studytask
+package es.mjsplayground.pmdm.studytask.data.model
 
 data class StudyTask(val id: Long, val title: String, val subject: String, val done: Boolean = false)
 

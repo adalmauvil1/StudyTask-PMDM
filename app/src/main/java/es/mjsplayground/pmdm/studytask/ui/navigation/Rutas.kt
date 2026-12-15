@@ -1,4 +1,4 @@
-package es.mjsplayground.pmdm.studytask
+package es.mjsplayground.pmdm.studytask.ui.navigation
 
 import kotlinx.serialization.Serializable
 
