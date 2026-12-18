@@ -12,15 +12,15 @@ import kotlinx.coroutines.flow.Flow
 interface TaskDao{
 
     @Query("SELECT * FROM tasks ORDER BY id ASC")
-    fun observeAll(): Flow<List<StudyTask>>
+     fun observeAll(): Flow<List<StudyTask>>
 
      @Upsert
-     fun insert(tasks: StudyTask): Long
+      fun insert(tasks: StudyTask): Long
 
      @Query("UPDATE tasks SET done = :done WHERE id = :id ")
-     fun toggle(id: Long, done: Boolean)
+      fun toggle(id: Long, done: Boolean)
 
      @Query("DELETE FROM tasks WHERE id = :id")
-     fun deleteById(id: Long)
+      fun deleteById(id: Long)
 
 }

@@ -20,7 +20,7 @@ abstract class StudyTaskDatabase: RoomDatabase(){
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     StudyTaskDatabase::class.java,
-                    "library.db"
+                    "studytask.db"
                 ).build().also { INSTANCE = it }
             }
     }
